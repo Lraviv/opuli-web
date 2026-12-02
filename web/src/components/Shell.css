@@ -211,3 +211,32 @@
     padding: var(--space-two) var(--space-three) calc(80px + env(safe-area-inset-bottom));
   }
 }
+
+/* אפליקציה מותקנת (PWA) בטלפון: ב-iOS סרגל עם position: fixed "נתקע" באמצע העמוד
+   כשהמסמך עצמו נגלל (בעיקר בגלילת מומנטום ובקפיצה בקצוות). לכן המסמך לא נגלל בכלל,
+   והגלילה עוברת ל-.shell בגובה המסך. הסרגל התחתון נשאר מקובע לחלון שלא זז */
+@media (max-width: 640px) and (display-mode: standalone) {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  #root {
+    min-height: 0;
+  }
+  .shell {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .shell__topbar {
+    padding-top: env(safe-area-inset-top);
+  }
+  .shell__nav {
+    transform: translateZ(0);
+  }
+}
